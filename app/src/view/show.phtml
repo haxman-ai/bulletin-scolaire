@@ -1,0 +1,20 @@
+
+
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Carnet de notes</title>
+</head>
+<body>
+    <h1>Carnet de <?= $user['lastname'] ?><?= $user['firstname'] ?></h1>
+    <?php foreach ($notes as $note) { ?>
+        <p><?= $note['subject'] ?>:<?= $note['result'] ?>/20</p>
+    <?php } ?>
+    <a href="?action=index">Retour à la liste</a>
+    <a href="?action=add">remplir le bulletin</a>
+    <a href="?action=add&id=<?= $user['id'] ?>">
+
+</body>
+</html>

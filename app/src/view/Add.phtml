@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Remplir le bulletin</title>
+</head>
+<body>
+    <h1>Remplir le bulletin</h1>
+
+    <form action="?action=save&id=<?= $id ?>" method="POST">
+
+        
+        <p>
+            <label>Mention :</label><br>
+            <input type="radio" name="mention" value="Bien"> Bien<br>
+            <input type="radio" name="mention" value="Encouragement"> Encouragement<br>
+            <input type="radio" name="mention" value="Avertissement"> Avertissement<br>
+        </p>
+
+        <p>
+            <label>Commentaire :</label><br>
+            <textarea name="commentaire" rows="5" cols="40"></textarea>
+        </p>
+
+        <button type="submit">Enregistrer</button>
+    </form>
+       <a href="?action=show"<?= $id ?>>Retour au carnet</a>
+
+</body>
+</html>
