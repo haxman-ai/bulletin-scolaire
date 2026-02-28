@@ -2,6 +2,7 @@
 
 namespace Notes\App\Controller;
 
+use Notes\App\Repository\MentionRepository;
 use Notes\App\Repository\UserRepository;
 
 use Notes\App\Repository\NoteRepository;
@@ -28,6 +29,8 @@ $user = $this->userRepository->findById($id);
 
 $noteRepository = new NoteRepository();
 $notes = $noteRepository->findByuser($id);
+$mentionrepository = new MentionRepository();
+$mention = $mentionrepository->findByUser($id);
 
 require_once('src/view/show.phtml');
 }
@@ -37,7 +40,7 @@ require_once('src/view/show.phtml');
 public function add()
 {
 
-$id = $_GET['id'];
+  $id = $_GET['id'];
   
     require_once('src/view/add.phtml');
     
@@ -45,13 +48,13 @@ $id = $_GET['id'];
 }
 
 
-public function save()
+public function save($id)
 {
     $id = $_GET['id'];
     $mention = $_POST['mention'];
     $commentaire = $_POST['commentaire'];
 
-    $bulletinRepository = new \Notes\App\Repository\BulletinRepository();
+    $bulletinRepository = new MentionRepository();
     $bulletinRepository->save($id, $mention, $commentaire);
 
     header('Location: ?action=show&id=' . $id);
