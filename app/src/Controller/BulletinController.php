@@ -48,16 +48,15 @@ public function add()
 }
 
 
-public function save($id)
+public function save()
 {
     $id = $_GET['id'];
     $mention = $_POST['mention'];
     $commentaire = $_POST['commentaire'];
-
     $bulletinRepository = new MentionRepository();
     $bulletinRepository->save($id, $mention, $commentaire);
 
-    header('Location: ?action=show&id=' . $id);
+    header('Location: ?action=show&id='. $id);
 }
 
 

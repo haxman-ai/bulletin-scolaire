@@ -22,4 +22,6 @@ if ($route === 'index') {
     $bulletinController->update();
 } elseif ($route === 'delete') {
     $bulletinController->delete();
+}elseif($route === 'save'){
+    $bulletinController->save();
 }

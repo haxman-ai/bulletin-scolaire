@@ -7,17 +7,20 @@
 </head>
 <body>
    
-    <h1>Carnet de <?= $user['lastname'] ?><?= $user['firstname'] ?></h1>
-    <?php if (!empty($mention)) { ?>
-    <p><?= $mention['comment'] ?></p>
-    <p><?= $mention['mention'] ?></p>
-     <?php } ?>
-    <?php foreach ($notes as $note) { ?>
-     <p><?= $note['subject'] ?>:<?= $note['result'] ?>/20</p>
-    <?php } ?>
+  <h1>Carnet de <?= $user['lastname'] ?> <?= $user['firstname'] ?></h1>
+
+<?php foreach ($notes as $note) { ?>
+    <p><?= $note['subject'] ?> : <?= $note['result'] ?>/20</p>
+<?php } ?>
     <a href="?action=index">Retour à la liste</a>
-    <a href="?action=add">remplir le bulletin</a>
-    <a href="?action=add&id=<?= $user['id'] ?>"></a>
+    <a href="?action=add&id=<?= $user['id'] ?>">Remplir le bulletin</a>
+    <?php if ($mention) { ?>
+     <p><strong>Commentaire</strong></p>
+    <textarea rows="5" cols="40"><?= $mention['comment'] ?></textarea> 
+    <p><strong><?= $mention['mention'] ?></strong></p>
+   <a href="?action=update&id=<?= $mention['id'] ?>">✏️</a> <a href="?action=delete&id=<?= $mention['id'] ?>">❌</a>
+     
+<?php } ?>
     
 </body>
 </html>

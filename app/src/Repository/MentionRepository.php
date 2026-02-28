@@ -13,7 +13,7 @@ class MentionRepository
         $pdo = new PDO('mysql:dbname=bulletin;host=mysql;charset=utf8', 'user', 'pwd');
         $request = $pdo->prepare($sql);
         $request->execute([':id' => $id]);
-        return $request->fetchAll(PDO::FETCH_ASSOC);
+        return $request->fetch(PDO::FETCH_ASSOC);
     }
     
     public function save($id,$mention,$commentaire)
