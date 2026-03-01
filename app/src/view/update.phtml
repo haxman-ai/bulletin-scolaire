@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Remplir le bulletin</title>
+</head>
+<body>
+    <h1>Remplir le bulletin</h1>
+
+    <form action="?action=update&id=<?= $mention['id']?>&id_user=<?= $id_user ?>" method="POST">
+        <label>Commentaire :</label>
+        <textarea name="comment"><?= $mention['comment'] ?></textarea>
+
+        <label>Mention :</label>
+        <input type="radio" name="mention" value="Bien" <?= $mention['mention'] === 'Bien' ? 'checked' : '' ?>>
+        <input type="radio" name="mention" value="Encouragement"<?= $mention['mention'] === 'Encouragement' ? 'checked' : '' ?>>
+        <input type="radio" name="mention" value="Avertissement"<?= $mention['mention'] === 'Avertissement' ? 'checked' : '' ?>>            
+        <button type="submit">Enregistrer</button>  
+    </form>
+       
+
+</body>
+</html>
