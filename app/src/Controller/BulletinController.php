@@ -82,15 +82,17 @@ public function delete()
 public function update()
 {
     $id = $_GET['id'];
+    $id_user = $_GET['id_user'];
 
-    $bulletinRepository = new MentionRepository();
-    $mention = $mentionrepository->findByUser($id);
+    $mentionrepository = new MentionRepository();
+    $mention = $mentionrepository->findBYID($id);
 
     if(!empty($_POST)){
 
-      $mention->setmention($_POST['mention']);
+      $mention = ($_POST['mention']);
+      $comment = ($_POST['comment']);
       $mentionrepository = new MentionRepository();
-      $mentionrepository->update($mention);
+      $mentionrepository->update($id,$mention,$comment);
 
       header('location: ?action=show&id='. $id_user);
       exit;
@@ -98,9 +100,7 @@ public function update()
 
     }
       
-     require 'src/view update.phtml';
-
-
+     require 'src/view/update.phtml';
 
 
 }
