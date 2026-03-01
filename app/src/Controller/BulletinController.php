@@ -3,6 +3,7 @@
 namespace Notes\App\Controller;
 
 use Notes\App\Repository\MentionRepository;
+
 use Notes\App\Repository\UserRepository;
 
 use Notes\App\Repository\NoteRepository;
@@ -59,6 +60,50 @@ public function save()
     header('Location: ?action=show&id='. $id);
 }
 
+
+public function delete()
+{
+   if(isset($_GET['id'])){
+     
+   $id_user = $_GET['id_user'];
+   $id = $_GET['id'];
+   $bulletinRepository = new MentionRepository();
+   $bulletinRepository->delete($id);
+
+   header('Location: ?action=show&id=' . $id_user);
+   exit;
+
+   }
+
+
+
+}
+
+public function update()
+{
+    $id = $_GET['id'];
+
+    $bulletinRepository = new MentionRepository();
+    $mention = $mentionrepository->findByUser($id);
+
+    if(!empty($_POST)){
+
+      $mention->setmention($_POST['mention']);
+      $mentionrepository = new MentionRepository();
+      $mentionrepository->update($mention);
+
+      header('location: ?action=show&id='. $id_user);
+      exit;
+
+
+    }
+      
+     require 'src/view update.phtml';
+
+
+
+
+}
 
 
 

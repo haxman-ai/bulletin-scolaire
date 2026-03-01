@@ -29,6 +29,22 @@ class MentionRepository
     }
 
 
+    public function delete($id)
+    {
+       $sql = "DELETE FROM appreciation WHERE id = :id";
+       $pdo = new PDO('mysql:dbname=bulletin;host=mysql;charset=utf8', 'user', 'pwd');
+       $request = $pdo->prepare($sql);
+       $request->execute([':id'=>$id]);
+
+
+    }
+
+
+    public function update($id)
+
+    $sql = 
+
+
 }
 
     
